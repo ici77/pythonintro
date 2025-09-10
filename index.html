@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Curso de Python – IFCD0011 · Fundamentos y Visualización</title>
+  <meta name="description" content="Curso IFCD0011: Fundamentos de Python, colecciones, funciones, ficheros, POO y visualización de datos con Pandas y Matplotlib. Enfoque 100% práctico y didáctico." />
+  <meta name="author" content="M. Inmaculada Contreras Iñiguez" />
+  <meta name="theme-color" content="#3776AB" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Curso de Python – IFCD0011" />
+  <meta property="og:description" content="De cero a visualización: domina Python paso a paso con prácticas y ejemplos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://www.python.org/static/community_logos/python-logo-master-v3-TM.png" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://www.python.org/static/favicon.ico" type="image/x-icon" />
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- JSON-LD para SEO del curso -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Course",
+    "name":"IFCD0011 · Programación y Visualización con Python",
+    "description":"Fundamentos de Python, estructuras de datos, funciones, POO, ficheros, bases de datos y visualización con Pandas y Matplotlib.",
+    "provider":{
+      "@type":"Organization",
+      "name":"Inmacontreras · Docente tecnología",
+      "url":"https://www.inmacontreras.com"
+    }
+  }
+  </script>
+
+  <style>
+    /* Micro-ajustes de esta página (sin tocar tu styles.css) */
+    .hero-kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:1rem; margin-top:1rem;}
+    .kpi { background:var(--python-yellow); border:1px solid #e5e7eb; border-radius:12px; padding:1rem; box-shadow:var(--shadow);}
+    .breadcrumbs{ font-size:.9rem; margin:1rem 0; color:var(--muted);}
+    .breadcrumbs a{ text-decoration:underline; }
+    .progress-wrap{ margin:1rem 0 2rem; background:var(--surface); border:1px solid #e5e7eb; border-radius:12px; padding:1rem;}
+    .progress-label{ display:flex; justify-content:space-between; font-size:.9rem; color:var(--muted); }
+    .progress-bar{ height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; }
+    .progress-fill{ width:28%; height:100%; background:linear-gradient(90deg, var(--python-blue), var(--python-yellow)); }
+    .lead { font-size:1.1rem; }
+    .list-check{ list-style: "✔  "; padding-left:1rem; }
+    .list-bullet{ list-style: "•  "; padding-left:1rem; }
+    .code-note{ font-size:.9rem; color:var(--muted); margin:.5rem 0 0; }
+    .faq details{ margin:.5rem 0; }
+    .resource-list a{ text-decoration: underline; }
+    .footer-links { font-size:.95rem; opacity:.9; }
+    /* “skip link” accesible */
+    .skip-link{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus{ position:static; width:auto; height:auto; background:var(--python-yellow); padding:.5rem 1rem; border-radius:.5rem; }
+  </style>
+</head>
+
+<body>
+  <!-- Enlace de salto directo al contenido (accesibilidad) -->
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Botón hamburguesa (visible en móviles por CSS) -->
+  <button class="menu-toggle-btn" aria-controls="sidebar" aria-expanded="false" title="Abrir menú">☰</button>
+
+  <!-- Navegación lateral -->
+  <nav id="sidebar" class="sidebar-menu" aria-label="Menú lateral del curso">
+    <ul>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+
+      <li class="has-submenu">
+        <button class="submenu-toggle" aria-expanded="false" aria-controls="submenu-mod1">Módulo 1: Fundamentos</button>
+        <ul id="submenu-mod1" class="submenu" role="list">
+          <li><a href="pages/fundamentos/fundamentos.html">Fundamentos y bases</a></li>
+          <li><a href="pages/fundamentos/comentarios.html">Comentarios, variables, tipos</a></li>
+          <li><a href="pages/fundamentos/operadores.html">Operadores y control de flujo</a></li>
+          <li><a href="pages/fundamentos/cadenas.html">Métodos de cadenas</a></li>
+          <li><a href="pages/fundamentos/colecciones.html">Tuplas, listas, diccionarios</a></li>
+          <li><a href="pages/fundamentos/funciones.html">Funciones</a></li>
+          <li><a href="pages/fundamentos/modulos.html">Paquetes y módulos</a></li>
+          <li><a href="pages/fundamentos/poo.html">POO</a></li>
+          <li><a href="pages/fundamentos/ficheros.html">Acceso a ficheros</a></li>
+          <li><a href="pages/fundamentos/basesdedatos.html">Bases de datos</a></li>
+          <li><a href="pages/fundamentos/excepciones.html">Excepciones</a></li>
+          <li><a href="pages/fundamentos/web.html">Python en web</a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button class="submenu-toggle" aria-expanded="false" aria-controls="submenu-ej">Ejercicios</button>
+        <ul id="submenu-ej" class="submenu" role="list">
+          <li><a href="pages/ejercicios/comentarios.html">Comentarios, variables, tipos</a></li>
+          <li><a href="pages/ejercicios/operadores.html">Operadores</a></li>
+          <li><a href="pages/ejercicios/cadenas.html">Cadenas</a></li>
+          <li><a href="pages/ejercicios/colecciones.html">Colecciones</a></li>
+          <li><a href="pages/ejercicios/funciones.html">Funciones</a></li>
+          <li><a href="pages/ejercicios/modulos.html">Módulos</a></li>
+          <li><a href="pages/ejercicios/poo.html">POO</a></li>
+          <li><a href="pages/ejercicios/ficheros.html">Ficheros</a></li>
+          <li><a href="pages/ejercicios/basesdedatos.html">Bases de datos</a></li>
+          <li><a href="pages/ejercicios/excepciones.html">Excepciones</a></li>
+          <li><a href="pages/ejercicios/web.html">Web</a></li>
+        </ul>
+      </li>
+
+      <li><a href="pages/visualizacion.html">Módulo 2: Visualización de Datos</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main id="contenido" class="main-container">
+    <!-- HERO -->
+    <header class="header-container" role="banner">
+      <h1>Curso de Python IFCD0011</h1>
+      <p class="lead">De cero a visualización: aprende Python paso a paso con ejemplos prácticos, evaluaciones guiadas y un proyecto final demostrable.</p>
+
+      <div class="hero-kpis" role="group" aria-label="Indicadores del curso">
+        <div class="kpi">
+          <strong>Duración total</strong>
+          <p>150 h (120 h Fundamentos + 30 h Visualización)</p>
+        </div>
+        <div class="kpi">
+          <strong>Modalidad</strong>
+          <p>Práctica guiada + proyectos</p>
+        </div>
+        <div class="kpi">
+          <strong>Nivel</strong>
+          <p>Inicial → Intermedio</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top:1rem;">
+        <a class="card-cta" href="pages/fundamentos/fundamentos.html">Quiero empezar</a>
+      </p>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Ruta">
+      <span><a href="index.html">Inicio</a> › Curso IFCD0011</span>
+    </nav>
+
+
+    <!-- Intro -->
+    <section class="intro-section" aria-labelledby="intro">
+      <h2 id="intro">🎯 Objetivo del curso</h2>
+      <p>Partiendo de cero, adquirirás las bases de programación en Python y serás capaz de realizar un análisis elemental y una visualización simple de resultados. Cada concepto se explica de forma secuencial y se refuerza con práctica.</p>
+      <ul class="list-check">
+        <li>Comprender variables, tipos, operadores y control de flujo.</li>
+        <li>Dominar colecciones (listas, tuplas, diccionarios) y funciones.</li>
+        <li>Manejar ficheros y bases de datos a nivel básico.</li>
+        <li>Conocer POO y su aplicación pragmática.</li>
+        <li>Usar Pandas y Matplotlib para visualizar datos.</li>
+      </ul>
+    </section>
+
+    <!-- Prerrequisitos -->
+    <section class="intro-section" aria-labelledby="prerreq">
+      <h2 id="prerreq">🧩 Prerrequisitos</h2>
+      <ul class="list-bullet">
+        <li>Manejo básico del PC (carpetas, instalación de apps).</li>
+        <li>Motivación y constancia: el código se aprende practicando.</li>
+        <li>Opcional: nociones de hoja de cálculo ayudan en la parte de datos.</li>
+      </ul>
+    </section>
+
+    <!-- Resumen rápido -->
+    <section class="bloque-summaries" aria-labelledby="resumen-rapido">
+      <h2 id="resumen-rapido">Resumen rápido por bloques</h2>
+
+      <details class="summary-card" open>
+        <summary>Fundamentos: del “hola mundo” a controlar el flujo</summary>
+        <p>Variables, tipos, operadores, condiciones y bucles. Bases para que el programa “piense”.</p>
+      </details>
+
+      <details class="summary-card">
+        <summary>Estructuras de datos y funciones</summary>
+        <p>Listas/tuplas/diccionarios + funciones reutilizables. Orden y limpieza en tu código.</p>
+      </details>
+
+      <details class="summary-card">
+        <summary>Ficheros, excepciones y POO</summary>
+        <p>Entrada/salida de datos, manejo de errores y diseño orientado a objetos para crecer.</p>
+      </details>
+
+      <details class="summary-card">
+        <summary>Pandas y Matplotlib</summary>
+        <p>DataFrames para preparar datos y gráficos para comunicarlos con claridad.</p>
+      </details>
+    </section>
+
+    <!-- Calendario didáctico (tus módulos, con cards) -->
+    <section class="course-calendar" aria-labelledby="calendario">
+      <h2 id="calendario">📅 Calendario del Curso</h2>
+
+      <div class="module-card">
+        <h3 id="modulo1" class="module-title">Módulo 1: Programación en Python (120 h)</h3>
+        <p class="lead">Construiremos cimientos sólidos con una progresión lógica y mucha práctica guiada.</p>
+
+        <div class="bloque-grid cards-grid">
+          <article class="card" aria-labelledby="fundamentos">
+            <h4 id="fundamentos">Fundamentos y bases</h4>
+            <details class="summary-card" open>
+              <summary>¿Qué aprenderé?</summary>
+              <p>Variables, tipos, operadores, control de flujo. Pensar problemas y traducirlos a pasos.</p>
+            </details>
+            <pre><code># Hola, Python
+nombre = input("¿Cómo te llamas? ")
+print("¡Encantado, " + nombre + "!")</code></pre>
+            <p class="code-note">💡 Explicación: <em>input()</em> lee del teclado, guardamos en <em>nombre</em> y concatenamos en <em>print()</em>.</p>
+          </article>
+
+          <article class="card" aria-labelledby="colecciones">
+            <h4 id="colecciones">Manejo de colecciones</h4>
+            <details class="summary-card">
+              <summary>¿Para qué sirven?</summary>
+              <p>Listas (mutables), tuplas (inmutables) y diccionarios (clave→valor) para organizar datos.</p>
+            </details>
+            <pre><code>alumnos = ["Ana", "Luis", "Marta"]
+for a in alumnos:
+    print(a)</code></pre>
+            <p class="code-note">🔁 Recorremos la lista e imprimimos cada nombre.</p>
+          </article>
+
+          <article class="card" aria-labelledby="funcionespoo">
+            <h4 id="funcionespoo">Funciones, módulos y POO</h4>
+            <details class="summary-card">
+              <summary>¿Qué gano?</summary>
+              <p>Reutilización (funciones), organización (módulos) y escalabilidad (POO).</p>
+            </details>
+            <pre><code>def saludar(nombre):
+    return f"Hola, {nombre}"
+
+print(saludar("Inma"))</code></pre>
+            <p class="code-note">🧠 Encapsulas lógica en funciones para reutilizarla.</p>
+          </article>
+
+          <article class="card" aria-labelledby="io">
+            <h4 id="io">Acceso a información</h4>
+            <details class="summary-card">
+              <summary>¿Qué archivos?</summary>
+              <p>Lectura y escritura en <code>.txt</code>/<code>.csv</code>; conexión simple con BD.</p>
+            </details>
+            <pre><code>with open("notas.txt","w", encoding="utf-8") as f:
+    f.write("Nueva nota")</code></pre>
+            <p class="code-note">🗂️ <em>with</em> asegura el cierre del fichero.</p>
+          </article>
+
+          <article class="card" aria-labelledby="erroresweb">
+            <h4 id="erroresweb">Excepciones y web</h4>
+            <details class="summary-card">
+              <summary>¿Por qué tratar errores?</summary>
+              <p>Para evitar caídas y guiar al usuario con mensajes claros. Vistazo a Python en web.</p>
+            </details>
+            <pre><code>try:
+    x = int(input("Dame un número: "))
+except ValueError:
+    print("Eso no parece un entero…")</code></pre>
+            <p class="code-note">🛡️ Capturamos errores previsibles y mantenemos estable el programa.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <h3 id="modulo2" class="module-title">Módulo 2: Visualización de datos (30 h)</h3>
+        <p class="lead">Conecta lo aprendido y pon los datos “en pantalla” de forma clara.</p>
+
+        <div class="bloque-grid cards-grid">
+          <article class="card" aria-labelledby="gui">
+            <h4 id="gui">GUI básica</h4>
+            <details class="summary-card" open>
+              <summary>¿Qué haré?</summary>
+              <p>Ventana simple con botón y un área para mostrar gráficos.</p>
+            </details>
+          </article>
+
+          <article class="card" aria-labelledby="pandas">
+            <h4 id="pandas">DataFrames con Pandas</h4>
+            <details class="summary-card">
+              <summary>¿Por qué Pandas?</summary>
+              <p>Como una hoja de cálculo en Python: filas, columnas y operaciones potentes.</p>
+            </details>
+            <pre><code>import pandas as pd
+df = pd.read_csv("ventas.csv")
+print(df.head())</code></pre>
+            <p class="code-note">📊 Inspecciona rápidamente tus datos.</p>
+          </article>
+
+          <article class="card" aria-labelledby="viz">
+            <h4 id="viz">Gráficos con Matplotlib</h4>
+            <details class="summary-card">
+              <summary>¿Qué tipo de gráfico elijo?</summary>
+              <p>Barras para comparaciones, línea para tendencias, dispersión para relaciones.</p>
+            </details>
+            <pre><code>import matplotlib.pyplot as plt
+plt.plot([1,2,3],[2,4,3])
+plt.title("Mi primer gráfico")
+plt.show()</code></pre>
+            <p class="code-note">📈 Concepto → gráfico → interpretación.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque recuerda -->
+    <section class="bloque-recuerda" aria-labelledby="recuerda">
+      <h2 id="recuerda">📝 Recuerda</h2>
+      <ul class="recuerda-lista">
+        <li>Primero entiende el problema, luego escribe el código.</li>
+        <li>Divide en pasos pequeños y prueba a menudo.</li>
+        <li>Los errores son parte del proceso: aprende de ellos.</li>
+      </ul>
+    </section>
+
+    <!-- Recursos -->
+    <section class="intro-section" aria-labelledby="recursos">
+      <h2 id="recursos">📚 Recursos del curso</h2>
+      <ul class="resource-list list-bullet">
+        <li><a href="#" target="_blank" rel="noopener">Guía de instalación de Python (Windows/Mac/Linux)</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Cheat sheet de sintaxis básica</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Datasets de práctica (CSV)</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Plantilla de proyecto final</a></li>
+      </ul>
+      <p class="code-note">Sustituye los <em>#</em> por tus enlaces reales (Hostinger/Drive).</p>
+    </section>
+
+    <!-- Evaluación -->
+    <section class="intro-section" aria-labelledby="evaluacion">
+      <h2 id="evaluacion">✅ Evaluación y criterios</h2>
+      <ul class="list-check">
+        <li><strong>Quizzes por unidad</strong>: comprensión de conceptos (30%).</li>
+        <li><strong>Prácticas guiadas</strong>: resolver retos con feedback (40%).</li>
+        <li><strong>Proyecto final</strong>: carga, limpieza, pregunta y gráfico (30%).</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="intro-section faq" aria-labelledby="faq">
+      <h2 id="faq">🙋 Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Necesito saber programar antes?</summary>
+        <p>No. Empezamos desde cero y vamos construyendo paso a paso.</p>
+      </details>
+      <details>
+        <summary>¿Qué software se usa?</summary>
+        <p>Python 3.x, un editor (VS Code recomendado), y librerías como Pandas y Matplotlib.</p>
+      </details>
+      <details>
+        <summary>¿Habrá certificado?</summary>
+        <p>Se entregará constancia de aprovechamiento si cumples los hitos de evaluación.</p>
+      </details>
+    </section>
+
+    <!-- Contacto / CTA -->
+    <section id="inscripcion" class="feedback-section" aria-labelledby="cta">
+      <h2 id="cta">¿Dudas o quieres inscribirte?</h2>
+      <p>Escríbenos y te guiamos con la matrícula, horarios y requisitos.</p>
+      <p><a class="card-cta" href="#" id="contact-link">Contactar ahora</a></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-container" role="contentinfo">
+    <p>&copy; 2025 M. Inmaculada Contreras Iñiguez · Docente tecnología · Curso Python.</p>
+    <p class="footer-links">
+      <a href="#">Aviso legal</a> · <a href="#">Política de privacidad</a> · <a href="#">Contacto</a>
+    </p>
+  </footer>
+
+  <!-- Tu JS -->
+  <script src="script.js" defer></script>
+
+  
+</body>
+</html>

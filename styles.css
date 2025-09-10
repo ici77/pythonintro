@@ -1,0 +1,446 @@
+/*
+ * -----------------------------------------------------------
+ * CSS COMBINADO Y COMENTADO (CORREGIDO)
+ * -----------------------------------------------------------
+ * Integra estilos del calendario del curso y clase de 12 horas.
+ * Comentarios en español para facilitar la docencia.
+ */
+
+/* ==================== Variables y Estilos Generales ==================== */
+
+/* Paleta y tokens */
+:root {
+  --python-blue: #3776AB;
+  --python-yellow: #FFDE58;
+  --dark-grey: #333333;
+  --light-grey: #f4f4f4;
+  --white: #ffffff;
+  --green-success: #28a745;
+  --red-error: #dc3545;
+
+  /* Superficies y tipografía */
+  --surface: #ffffff;
+  --surface-alt: #f9f9f9;
+  --text: #333333;
+  --muted: #666666;
+
+  /* Sombra (corregido) */
+  --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+}
+
+/* Reset base + layout */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: var(--light-grey);
+  color: var(--dark-grey);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==================== Encabezado (Header) ==================== */
+
+.header-container {
+  background-color: var(--python-blue);
+  color: var(--white);
+  text-align: center;
+  padding: 2rem 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,.1);
+}
+.header-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: .5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,.2);
+}
+
+/* ==================== Contenido Principal (Main) ==================== */
+
+/* ÚNICA definición de .main-container (unificada) */
+.main-container {
+  flex: 1;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  margin-left: 250px; /* deja espacio al sidebar en escritorio */
+}
+
+/* Secciones genéricas */
+.intro-section,
+.feedback-section {
+  background-color: var(--white);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.05);
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+.intro-section p { font-size: 1.1rem; }
+
+/* ==================== Calendario y Módulos ==================== */
+
+.course-calendar h2 {
+  text-align: center;
+  color: var(--python-blue);
+  margin-bottom: 1.5rem;
+}
+
+.module-card {
+  background-color: var(--white);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 2rem; /* unificado */
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,.1);
+}
+
+.module-title {
+  background-color: var(--python-blue);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  margin: 0;
+  cursor: pointer;
+  transition: background-color .3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.module-title:hover { background-color: #2b5d8a; }
+.module-title::after {
+  content: '+';
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: transform .3s ease;
+}
+.module-title.active::after { transform: rotate(45deg); }
+
+.module-content {
+  padding: 1.5rem;
+  display: none;
+  background-color: #f9f9f9;
+}
+.module-content p {
+  margin-top: 0;
+  font-style: italic;
+}
+.module-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.module-content ul li {
+  padding: .5rem 0;
+  border-bottom: 1px solid #eee;
+}
+.module-content ul li:last-child { border-bottom: none; }
+
+.day-range {
+  font-weight: bold;
+  color: var(--python-blue);
+}
+
+/* ==================== Clase interactiva ==================== */
+
+.sesion-container,
+.ejercicio-container {
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #ddd;
+  margin-bottom: 1rem;
+}
+.ejercicio-container:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+pre {
+  background-color: #2d2d2d;
+  color: #f8f8f2;
+  padding: 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+code { font-family: "Courier New", Courier, monospace; }
+
+.solucion-btn {
+  background-color: var(--python-yellow);
+  color: var(--dark-grey);
+  border: none;
+  padding: 10px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color .3s ease;
+  margin-top: 10px;
+}
+.solucion-btn:hover { background-color: #e6c84c; }
+
+.solucion-oculta {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f0f0f0;
+  border-left: 3px solid var(--python-blue);
+}
+
+.quiz-container { margin-top: 15px; }
+.quiz-container input {
+  padding: 10px;
+  width: 70%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#check-answer-btn {
+  background-color: var(--python-blue);
+  color: var(--white);
+  border: none;
+  padding: 10px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color .3s ease;
+}
+#check-answer-btn:hover { background-color: #2b5d8a; }
+#feedback {
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ==================== Footer ==================== */
+
+.footer-container {
+  background-color: var(--dark-grey);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+}
+
+/* ==================== Enlaces ==================== */
+
+a {
+  color: var(--python-blue);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+a:hover { color: var(--python-yellow); }
+
+/* ==================== Menú Lateral ==================== */
+
+/* Menú lateral fijo */
+.sidebar-menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background-color: var(--python-yellow);
+  padding-top: 3rem;
+  box-shadow: 2px 0 5px rgba(0,0,0,.1);
+  z-index: 1000;
+  overflow-y: auto;
+  transition: transform .3s ease-in-out;
+  transform: translateX(0);
+}
+
+/* Submenús */
+.submenu { 
+  display: none;
+  padding-left: 1rem;
+  background-color: var(--python-yellow);
+}
+.submenu-toggle {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: var(--python-yellow);
+  border: 2px solid #000;
+  border-radius: 4px;
+  margin-top: 1rem;
+  text-align: left;
+  font-size: 1rem;
+  color: var(--python-blue);
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+.submenu-toggle:hover {
+  background-color: #000;
+  color: #c2dfe6;
+}
+.has-submenu.open > .submenu { display: block; }
+
+/* Enlaces/botones del menú */
+.sidebar-menu a,
+.sidebar-menu button {
+  display: block;
+  padding: 1rem;
+  color: var(--python-blue);
+  text-decoration: none;
+  transition: background-color .3s ease, color .3s ease;
+}
+.sidebar-menu a:hover,
+.sidebar-menu button:hover {
+  background-color: #000;
+  color: #ede5af;
+}
+
+/* ==================== SUMMARIES ==================== */
+
+.bloque-summaries { margin-block: 2rem 1rem; }
+.bloque-summaries h2 {
+  margin-bottom: .75rem;
+  color: var(--python-blue);
+}
+
+/* Versión con DIV + summary custom */
+.summary-card {
+  background: var(--surface-alt);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin: .75rem 0;
+  overflow: hidden;
+}
+.summary-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  position: relative;
+  transition: background-color .2s ease, color .2s ease;
+}
+.summary-card > summary::after {
+  content: "▸";
+  position: absolute;
+  right: 1rem;
+  transition: transform .2s ease;
+}
+.summary-card[open] > summary::after { transform: rotate(90deg); }
+.summary-card > summary:hover { background: #000; color: #fff; }
+.summary-card > p {
+  padding: 0 1.1rem 1rem;
+  color: var(--muted);
+}
+
+/* Versión nativa con <details class="summary-card"> */
+details.summary-card {
+  background: var(--surface-alt);
+  border: none;
+  border-radius: 12px;
+  margin: .75rem 0;
+  overflow: hidden;
+}
+details.summary-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  position: relative;
+  transition: background-color .2s ease, color .2s ease;
+}
+details.summary-card > summary::after {
+  content: "▸";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform .2s ease;
+}
+details.summary-card[open] > summary::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+details.summary-card > summary:hover {
+  background: var(--python-blue);
+  color: var(--white);
+}
+details.summary-card > p {
+  padding: 0 1.25rem 1.25rem;
+  color: var(--muted);
+}
+
+/* ==================== GRID DE TARJETAS ==================== */
+
+.bloque-grid { margin-block: 2rem; }
+.bloque-grid h2 { color: var(--python-blue); margin-bottom: .75rem; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 1rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0,0,0,.12);
+}
+.card h3 { margin: 0 0 .5rem; color: var(--text); }
+.card p { margin: 0 0 .75rem; color: var(--muted); }
+.card-cta {
+  display: inline-block;
+  padding: .5rem .8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--python-yellow);
+  color: #000;
+  transition: background-color .2s ease, color .2s ease;
+}
+.card-cta:hover { background: #000; color: #fff; }
+
+/* ==================== BLOQUE RECUERDA ==================== */
+
+.bloque-recuerda {
+  margin-block: 2rem 3rem;
+  background: linear-gradient(0deg, var(--surface) 0%, var(--surface-alt) 100%);
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid var(--python-yellow);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+.bloque-recuerda h2 {
+  margin: 0 0 .5rem;
+  color: var(--python-blue);
+}
+.recuerda-lista {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text);
+}
+.recuerda-lista li { margin: .4rem 0; }
+
+/* ==================== Responsive ==================== */
+
+.menu-toggle-btn {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: var(--dark-grey);
+  cursor: pointer;
+  z-index: 1001;
+  display: none; /* solo móvil */
+}
+
+/* Tablet/móvil: sidebar oculto, contenedor a ancho completo */
+@media (max-width: 950px) {
+  .sidebar-menu { transform: translateX(-100%); }
+  .sidebar-menu.active { transform: translateX(0); }
+  .main-container { margin-left: 0; }
+  .menu-toggle-btn { display: block; }
+}
+
+/* Móvil pequeño */
+@media (max-width: 600px) {
+  .header-container h1 { font-size: 2rem; }
+}

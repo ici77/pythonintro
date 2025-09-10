@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Introducción a Python</title>
+
+  <meta name="description" content="Clase intensiva de 12 horas: fundamentos de Python, variables, operadores, colecciones, control de flujo y funciones con ejercicios prácticos." />
+  <meta name="author" content="M. Inmaculada Contreras Iñiguez" />
+  <meta name="theme-color" content="#3776AB" />
+
+  <link rel="icon" href="https://www.python.org/static/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="../../styles.css" />
+
+  <style>
+    /* Micro-ajustes opcionales de esta página */
+    .lead { font-size: 1.1rem; }
+    .list-check { list-style: "✔  "; padding-left: 1rem; }
+    .list-bullet { list-style: "•  "; padding-left: 1rem; }
+    .code-note { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
+    .skip-link{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus{ position:static; width:auto; height:auto; background:var(--python-yellow); padding:.5rem 1rem; border-radius:.5rem; }
+  </style>
+</head>
+<body>
+  <!-- Accesibilidad: ir directo al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Botón hamburguesa (visible en móviles por CSS) -->
+  <button class="menu-toggle-btn" aria-controls="sidebar" aria-expanded="false" title="Abrir menú">☰</button>
+
+  <!-- Sidebar -->
+  <nav id="sidebar" class="sidebar-menu" aria-label="Menú lateral del curso">
+    <ul>
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="fundamentos.html">Módulo 1: Fundamentos</a></li>
+      <li><a href="ejercicios.html">Ejercicios</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cabecera -->
+  <header class="header-container" role="banner">
+    <h1>🐍 Clase de Introducción a Python (12 h)</h1>
+    <p class="lead">Una inmersión práctica para empezar a pensar como programador desde el primer minuto.</p>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="contenido" class="main-container">
+
+    <!-- Introducción / Objetivos del día -->
+    <section class="intro-section" aria-labelledby="intro">
+      <h2 id="intro">🎯 Objetivos de la clase</h2>
+      <p>En 12 horas verás los pilares de Python y practicarás con ejercicios guiados. Al terminar, sabrás crear pequeños programas, leer datos sencillos y controlar el flujo de tu aplicación.</p>
+      <ul class="list-check">
+        <li>Entender qué es programar y por qué Python.</li>
+        <li>Manejar variables, tipos básicos y operadores.</li>
+        <li>Usar listas, tuplas y diccionarios de forma práctica.</li>
+        <li>Tomar decisiones con <code>if</code> y repetir tareas con bucles.</li>
+        <li>Crear funciones y organizar tu código.</li>
+      </ul>
+    </section>
+
+    <!-- BLOQUES/MÓDULOS (alineados a .module-*) -->
+    <section class="course-modules-content" aria-labelledby="temario">
+      <h2 id="temario">🗂️ Temario práctico</h2>
+
+      <!-- Módulo 1 -->
+      <div class="module-card">
+        <h3 class="module-title">Módulo 1: Conceptos Fundamentales</h3>
+        <div class="module-content">
+          <div class="sesion-container">
+            <h4>Teoría: ¿Qué es programar y por qué Python?</h4>
+            <ul class="list-bullet">
+              <li>Programar = dar instrucciones claras a una máquina para resolver problemas.</li>
+              <li>Python: lenguaje de alto nivel (legible), de tipado fuerte e interpretado.</li>
+            </ul>
+
+            <h4>Ejemplos didácticos</h4>
+            <p><strong>Alto nivel:</strong> es cercano al lenguaje humano. Por ejemplo: <code>print("Hola mundo")</code>.</p>
+            <p><strong>Tipado fuerte:</strong> evita mezclar tipos incompatibles (una cadena con un entero) sin conversión previa.</p>
+            <p><strong>Interpretado:</strong> ejecuta línea a línea, ideal para aprender y depurar.</p>
+          </div>
+
+          <div class="ejercicio-container">
+            <h4>Ejercicio 1: Tu primer programa 🚀</h4>
+            <p>Crea <code>hola_mundo.py</code> con este contenido y ejecútalo desde la terminal:</p>
+<pre><code>print("¡Hola, Python! Este es mi primer programa.")</code></pre>
+            <p class="code-note">Tip: en VS Code, abre un terminal integrado y ejecuta <code>python hola_mundo.py</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulo 2 -->
+      <div class="module-card">
+        <h3 class="module-title">Módulo 2: Variables y Operadores 🔢</h3>
+        <div class="module-content">
+          <div class="sesion-container">
+            <h4>Teoría: Variables y tipos</h4>
+            <ul class="list-bullet">
+              <li>Variable = “caja” con nombre para guardar datos.</li>
+              <li>Tipos básicos: <code>int</code> (enteros), <code>float</code> (decimales), <code>str</code> (texto), <code>bool</code> (True/False).</li>
+              <li>Operadores: aritméticos <code>+ - * /</code>; relacionales <code>== != &gt; &lt;</code>.</li>
+            </ul>
+          </div>
+
+          <div class="ejercicio-container">
+            <h4>Ejercicio 2: Operaciones con variables</h4>
+            <p>Predice la salida antes de ejecutarlo:</p>
+<pre><code>nombre = "Angel"
+edad = 30
+altura = 1.75
+es_estudiante = True
+
+print("Mi nombre es", nombre)
+print("Mi edad es", edad, "años")
+print("Mi altura es", altura, "metros")
+
+suma_edades = edad + 5
+print("En cinco años, mi edad será", suma_edades, "años")
+
+es_mayor_de_edad = edad >= 18
+print("Soy mayor de edad:", es_mayor_de_edad)</code></pre>
+
+            <button class="solucion-btn" type="button">Ver solución</button>
+            <div class="solucion-oculta" aria-hidden="true">
+              <p><strong>Salida esperada:</strong></p>
+<pre><code>Mi nombre es Angel
+Mi edad es 30 años
+Mi altura es 1.75 metros
+En cinco años, mi edad será 35 años
+Soy mayor de edad: True</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulo 3 -->
+      <div class="module-card">
+        <h3 class="module-title">Módulo 3: Estructuras de Datos Simples 📦</h3>
+        <div class="module-content">
+          <div class="sesion-container">
+            <h4>Teoría: Colecciones</h4>
+            <ul class="list-bullet">
+              <li><strong>Listas</strong>: ordenadas y mutables.</li>
+              <li><strong>Tuplas</strong>: ordenadas e inmutables.</li>
+              <li><strong>Diccionarios</strong>: pares clave→valor.</li>
+            </ul>
+          </div>
+
+          <div class="ejercicio-container">
+            <h4>Ejercicio 3: Mini-inventario</h4>
+<pre><code>productos = ["Manzana", "Leche", "Pan"]
+precios = (1.5, 2.0, 1.0)
+stock = {"Manzana": 100, "Leche": 50, "Pan": 200}
+
+# Actualizar el stock de pan
+stock["Pan"] = 150
+print("Nuevo stock de pan:", stock["Pan"])
+
+# Intenta modificar la tupla (provocará error si la descomentas)
+# precios[0] = 1.6</code></pre>
+            <p><strong>Reto:</strong> Explica por qué la tupla no admite modificación.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulo 4 -->
+      <div class="module-card">
+        <h3 class="module-title">Módulo 4: Control de Flujo 🚦</h3>
+        <div class="module-content">
+          <div class="sesion-container">
+            <h4>Teoría: Decisión y repetición</h4>
+            <ul class="list-bullet">
+              <li><code>if / elif / else</code> para tomar decisiones.</li>
+              <li><code>for</code> y <code>while</code> para repetir tareas.</li>
+            </ul>
+          </div>
+
+          <div class="ejercicio-container">
+            <h4>Ejercicio 4: Máquina de café</h4>
+<pre><code>dinero = 3.5
+
+if dinero >= 2.5:
+    print("Puedes comprar un café grande.")
+elif dinero >= 1.5:
+    print("Puedes comprar un café mediano.")
+else:
+    print("No tienes suficiente dinero para un café.")
+
+for i in range(5):
+    print("Sirviendo taza número", i + 1)</code></pre>
+            <p><strong>Reto:</strong> Cambia <code>dinero</code> y observa cómo varía el resultado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulo 5 -->
+      <div class="module-card">
+        <h3 class="module-title">Módulo 5: Funciones y Módulos 🛠️</h3>
+        <div class="module-content">
+          <div class="sesion-container">
+            <h4>Teoría: Reutilización y organización</h4>
+            <ul class="list-bullet">
+              <li><strong>Funciones</strong>: encapsulan lógica reutilizable.</li>
+              <li><strong>Módulos</strong>: agrupan funciones y clases en archivos.</li>
+            </ul>
+          </div>
+
+          <div class="ejercicio-container">
+            <h4>Ejercicio 5: Calculadora</h4>
+<pre><code>import math
+
+def sumar_numeros(a, b):
+    """Suma dos números y devuelve el resultado."""
+    return a + b
+
+resultado = sumar_numeros(5, 7)
+print("El resultado de la suma es:", resultado)
+
+resultado_decimal = 10 / 3
+print("El resultado con decimales es:", resultado_decimal)
+
+# Redondeo con math.ceil
+print("Redondeado hacia arriba:", math.ceil(resultado_decimal))</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recordatorios clave -->
+    <section class="bloque-recuerda" aria-labelledby="recuerda">
+      <h2 id="recuerda">📝 Recuerda</h2>
+      <ul class="recuerda-lista">
+        <li>Piensa el problema → divide en pasos → prueba y mejora.</li>
+        <li>Lee los errores: te dicen qué corregir.</li>
+        <li>Guarda ejemplos que te funcionen: serán tu kit de inicio.</li>
+      </ul>
+    </section>
+
+    <!-- FAQ breve -->
+    <section class="intro-section" aria-labelledby="faq">
+      <h2 id="faq">🙋 Preguntas rápidas</h2>
+      <details class="summary-card">
+        <summary>¿Qué editor uso?</summary>
+        <p>VS Code recomendado. Alternativas: PyCharm Community, Thonny.</p>
+      </details>
+      <details class="summary-card">
+        <summary>¿Cómo ejecuto un .py?</summary>
+        <p>Abre terminal y ejecuta: <code>python nombre_archivo.py</code> (o <code>py</code> en Windows).</p>
+      </details>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+    <script src="../../script.js"></script>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-container" role="contentinfo">
+    <p>&copy; 2025 M Inmaculada Contreras Iñiguez. Docente tecnología. Curso Python.</p>
+  </footer>
+
+  
+</body>
+</html>
